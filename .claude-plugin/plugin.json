@@ -1,0 +1,28 @@
+{
+  "name": "ui-design-review",
+  "version": "1.0.0",
+  "description": "A strict, evidence-based UI design review and visual QA gate for AI agents: capture every page at 4 widths in light and dark, measure alignment, spacing, type and tap targets with scripts, compare with standard UX patterns, run blind AI critics, verify every claim, and prove each fix. Includes a 76,000-word Designer Agent Handbook built on 423 sources.",
+  "author": {
+    "name": "Mhrnqaruni",
+    "url": "https://github.com/Mhrnqaruni"
+  },
+  "homepage": "https://github.com/Mhrnqaruni/ai-agent-skill-ui-design-review",
+  "repository": "https://github.com/Mhrnqaruni/ai-agent-skill-ui-design-review",
+  "license": "MIT",
+  "keywords": [
+    "ui-design-review",
+    "design-qa",
+    "visual-qa",
+    "ux-review",
+    "ui-polish",
+    "designer-agent",
+    "agent-skills",
+    "claude-code",
+    "accessibility",
+    "wcag",
+    "responsive-design",
+    "dark-mode",
+    "playwright",
+    "llm-ui-critique"
+  ]
+}
