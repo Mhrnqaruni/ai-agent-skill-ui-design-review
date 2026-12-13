@@ -14,7 +14,7 @@ Works with **Claude Code · OpenAI Codex · Cursor · Windsurf · Gemini CLI · 
 [![Built on 423 sources](https://img.shields.io/badge/research-423%20sources-2ea44f)](skills/ui-design-review/references/appendix-b-references.md)
 [![WCAG 2.2](https://img.shields.io/badge/WCAG-2.2%20AA-005a9c)](skills/ui-design-review/references/part-05-the-designer-gate.md)
 
-<img src="assets/before-after.png" alt="Before and after the Designer gate. Before, a sign-up code page the AI designer agent had passed: a 6-digit code in a full-width box, no help if the email doesn't come, a disabled button that says Create account again, and links only 20 px tall. After, the same page three gate rounds later: a code field sized for 6 digits, an expiry and check-spam hint, an enabled button with a clear error, and 44 px tap areas. 17 problems found, 7 serious, new findings per fix round 6 to 2 to 0, 423 sources." width="100%">
+<img src="assets/before-after.png" alt="Before and after the Designer gate. Before, a sign-up code page the AI designer agent had passed: a 6-digit code in a full-width box, no help if the email does not come, a disabled button that says Create account again, and links only 20 px tall. After, the same page after the gate: everything on one centre line, a code field sized for 6 digits, an expiry and check-spam hint, an enabled button with a clear error, and Use a different email on its own line with a 44 px tap area. 17 problems found, 7 serious, new findings per fix round 6 to 2 to 0, 423 sources." width="100%">
 
 </div>
 
@@ -35,13 +35,27 @@ On a page the old method had passed, the gate found **17 problems, 7 of them ser
 |---|---|---|
 | Widths checked | 2 (1440 and 390 px) | 4 (390, 768, 1024, 1440), plus 320, 360, 1920 and text at 200% |
 | Themes | Often one | Light and dark at every width |
-| Problems found on a page the agent had passed | 0 | **17** (7 serious) |
+| Problems found on a page the agent had passed | 0 | **17** (7 serious), each with an exact fix |
 | Small details (alignment, centring, wraps, tap targets, gaps) | By eye, on shrunken screenshots | 30+ measured checks per view, confirmed at 2x |
 | AI critic claims | Passed on | Every claim verified (6 of 10 rejected in the trial) |
 | Fixes | Described in words | Exact values, tried in the browser, proven pixel-identical once built |
 | Side effects of fixes | Unseen | Every picture and box diffed; a 1 px change caught |
 | New findings per fix round | – | **6 → 2 → 0** |
 | Time per page | – | 30–45 minutes, mostly scripted |
+
+## What a review looks like
+
+The agent ends every review with a findings table: verified problems only, each with an exact fix that was tried in the browser first. Here are five real findings from the trial on the page in the picture, with the fixes that were built:
+
+| # | Severity | Where | What is wrong (evidence) | Exact fix |
+|---|---|---|---|---|
+| 1 | P2 | Code step · all widths · both themes | Nothing helps if the email doesn't arrive; the standards give this help from the start | Under the field from the start: "It works for 10 minutes. Not there? Check spam or junk." |
+| 2 | P2 | Code step · all widths · light vs dark | "Create account" is disabled at 60% opacity until 6 digits are in: in light it reads as a pale button that works (about 2.8:1), in dark as switched off, and nothing says why | Keep it enabled; a press with fewer than 6 digits shows "Enter the 6-digit code from your email" on the field |
+| 3 | P2 | Form → code step | Both steps say "Create account", so the second reads as a repeat ("Did it fail?") | The form says **Continue**; only the code step says **Create account** |
+| 4 | P2 | Code step · all widths | A 6-digit code in a 310–360 px box doesn't hint at what's expected | `width: 160px`, sized to the answer |
+| 5 | P2 | Code step · all widths | "Send again" and "Use a different email" are link buttons 19.6 px tall with no padding: too small to tap, and the only way to fix a mistyped address | Pad both to a 44 px tap area, then re-check what's around them (the next round found the new focus ring touching the button) |
+
+After the table come: **What I would NOT do**, **backend needs**, **PASS or FAIL against each ask**, and **limits**, meaning what wasn't seen.
 
 ## Install
 
@@ -72,21 +86,36 @@ Give the agent [`HANDBOOK.md`](HANDBOOK.md), or add this line to your `AGENTS.md
 
 **Then, once per project:** answer the 21 questions in [Part 11.1](skills/ui-design-review/references/part-11-templates.md): your design system, widths, themes, where the app runs, and what must be stubbed. The method is project-neutral; your facts make it exact.
 
+## Use it
+
+Ask your agent in plain words, for example:
+- "Review the sign-up page with the ui-design-review skill. The app runs at http://localhost:3000."
+- "Run the Designer gate on the pages this branch changes."
+- "Write `design.md` for the new settings page, then check the built page with the gate."
+- "A critic says the button is 2 px off the field. Verify it."
+
+On the first review the agent collects your project's facts and asks you for anything it can't find ([Part 11.1](skills/ui-design-review/references/part-11-templates.md)).
+
 ## How the Designer gate works
 
-```mermaid
-flowchart TD
-    A["1. What is the page for?<br/>who · first-look questions · one main action"] --> B["2. Capture<br/>390 · 768 · 1024 · 1440 px × light · dark × every state"]
-    B --> C["3. Open every picture<br/>and list them"]
-    C --> D["4. Measure with scripts<br/>alignment · type · contrast · targets · wraps"]
-    D --> E["5. 30-item polish checklist"]
-    E --> F["6. Compare with the standard UX pattern"]
-    F --> G["7. Blind AI critics<br/>first-time user · detail inspector on 2x crops"]
-    G --> H["8. Verify every claim<br/>by measuring, not trusting"]
-    H --> I["9. Exact fixes, tried in the browser first"]
-    I --> J["10. Re-capture and prove<br/>built = tried · nothing else moved · new critics"]
-    J --> K["11. Record and report<br/>PASS only with no P1 or P2 left"]
-```
+<img src="assets/designer-gate.png" alt="The Designer gate in 11 steps, in three phases. Look: 1 decide what the page is for; 2 capture every view: 390, 768, 1024 and 1440 px, light and dark, every state; 3 open every picture. Check: 4 measure with scripts; 5 the 30-item polish checklist; 6 compare with standard patterns; 7 blind AI critics; 8 verify every claim. Fix and prove: 9 exact fixes, tried first; 10 re-capture and prove; 11 record and report. Repeat 9 and 10 until nothing new is found: 6, then 2, then 0 new findings in the example. PASS only with no P1 or P2 left." width="100%">
+
+<details>
+<summary><b>The 11 steps as text</b></summary>
+
+1. **Decide what the page is for:** who uses it, the 2–3 questions it must answer at first look, and its one main action.
+2. **Capture** 390, 768, 1024 and 1440 px, light and dark, in every state the change touches, at device scale 2, with made-up data and stubbed writes.
+3. **Open every picture** and list them. No verdict on a view nobody opened.
+4. **Measure** with two read-only in-page scripts: alignment, spacing, type, contrast, tap targets and line breaks.
+5. **Mark the 30-item polish checklist,** each item PASS or FAIL with evidence.
+6. **Compare with the standard pattern** for the page's job: GOV.UK, WCAG 2.2, Apple, Material, Baymard and others.
+7. **Run blind AI critics:** a first-time user on full pages and a detail inspector on 2x crops, both with no context.
+8. **Verify every claim,** yours and the critics', by measuring it before it counts.
+9. **Write exact fixes, tried first** in the captured page.
+10. **Re-capture and prove:** what was built matches what was tried, pixel for pixel; nothing else moved; new critics look.
+11. **Record and report:** the verdict against each ask, the evidence and the limits. PASS only with no P1 or P2 left.
+
+</details>
 
 **What makes it different from "look at a screenshot and give feedback":**
 - **Measure the pixels, verify the critics.** Scripts measure the facts (alignment, spacing, type scale, contrast, tap targets, line breaks). AI critics find what scripts can't (confusion, missing help, misleading words). Every critic claim is checked before it counts.
@@ -114,7 +143,7 @@ A few of the 87 numbers in [Appendix A](skills/ui-design-review/references/appen
 │   ├── SKILL.md                         # the skill: rules, the gate, PASS, findings format, reference map
 │   └── references/                      # the handbook split by part, loaded only when needed
 ├── .claude-plugin/                      # Claude Code plugin and marketplace manifests
-└── assets/before-after.png
+└── assets/                           # the pictures in this README
 ```
 
 | Part | What it covers |
